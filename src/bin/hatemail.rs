@@ -1,4 +1,4 @@
-// Basic HTML husking (extracting text)
+// HaTeMaiL: Basic HTML content extractor
 use anyhow::Result;
 use core::str;
 use html_escape::decode_html_entities;
