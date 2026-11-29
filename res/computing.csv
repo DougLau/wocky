@@ -2,6 +2,7 @@ agentic:A
 bitmap:N
 bitmapped:A
 bitrate:N
+delimiter:N
 duplex:V
 duplexer:N
 filesystem:N
