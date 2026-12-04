@@ -211,7 +211,7 @@ abeyance:N
 abeyant:A
 abfarad:N
 abhenry:N
-abhor:V
+abhor:V,-rs,-rring,-rred
 abhorrence:N
 abhorrent:A
 abhorrer:N
@@ -2814,7 +2814,7 @@ ancestral:A
 ancestress:N
 ancestry:N
 anchor:N
-anchor:V,-rs,-ring,-red
+anchor:V
 anchorage:N
 anchorite:N
 anchoritic:A
@@ -5133,7 +5133,7 @@ authentication:N
 authenticator:N
 authenticity:N
 author:N
-author:V,-rs,-ring,-red
+author:V
 authoress:N
 authorial:A
 authoritarian:A
@@ -6741,8 +6741,7 @@ bejewel:V
 bejeweled:A
 bejewelled:A
 bel:N
-belabor:V
-belabour:V
+belabor:V.u
 belated:A
 belatedly:Av
 belay:N
@@ -13856,7 +13855,7 @@ colophon:N
 colophony:N
 color:A.u
 color:N.u
-color:V,-rs,-ring,-red,-our,-ours,-ouring,-oured
+color:V.u
 colorant:N.u
 coloration:N.u
 coloratura:N
@@ -20607,7 +20606,7 @@ dockside:N
 dockworker:N
 dockyard:N
 doctor:N
-doctor:V,-rs,-ring,-red
+doctor:V
 doctoral:A
 doctorate:N
 doctorfish:N
@@ -22686,10 +22685,9 @@ enameler:N
 enamelist:N
 enamelware:N
 enamine:N
-enamor:V
-enamored:A
+enamor:V.u
+enamored:A.u
 enamoredness:N
-enamour:V
 enanthem:N
 enanthema:N
 enantiomer:N
@@ -22800,7 +22798,7 @@ endearing:A
 endearingly:Av
 endearment:N
 endeavor:N.u
-endeavor:V,-rs,-ring,-red,-our,-ours,-ouring,-oured
+endeavor:V.u
 ended:A
 endemic:A
 endemic:N
@@ -24747,7 +24745,7 @@ factious:A
 factitious:A
 factoid:N
 factor:N
-factor:V,-rs,-ring,-red
+factor:V
 factorial:A
 factorial:N
 factoring:N
@@ -30572,7 +30570,7 @@ harassment:N
 harbinger:N
 harbinger:V
 harbor:N.u
-harbor:V,-rs,-ring,-red,-our,-ours,-ouring,-oured
+harbor:V.u
 harborage:N.u
 harborful:N.u
 harborless:A.u
@@ -40070,7 +40068,7 @@ majesty:N
 majolica:N
 major:A
 major:N
-major:V,-rs,-ring,-red
+major:V
 major-domo:N
 majordomo:N
 majorette:N
@@ -41328,7 +41326,7 @@ mention:N
 mention:V
 mentioner:N
 mentor:N
-mentor:V,-rs,-ring,-red
+mentor:V
 mentorship:N
 mentum:N
 menu:N
@@ -42207,7 +42205,7 @@ mirid:N
 mirky:A.c
 miro:N
 mirror:N
-mirror:V,-rs,-ring,-red
+mirror:V
 mirrored:A
 mirrorlike:A
 mirth:N
@@ -42783,7 +42781,7 @@ monist:N
 monistic:A
 monition:N
 monitor:N
-monitor:V,-rs,-ring,-red
+monitor:V
 monitorial:A
 monitorially:Av
 monitoring:N
@@ -55537,7 +55535,7 @@ recoilless:A
 recollect:V
 recollection:N
 recollective:A
-recolor:V,-rs,-ring,-red,-our,-ours,-ouring,-oured
+recolor:V.u
 recombinant:A
 recombination:N
 recombine:V
@@ -55840,7 +55838,7 @@ ref:N
 ref:V
 refabrication:N
 reface:V
-refactor:V,-rs,-ring,-red
+refactor:V
 refashion:V
 refasten:V
 refection:N
@@ -58876,7 +58874,7 @@ saving:P.t
 savior:N.u
 savoir-faire:N
 savor:N.u
-savor:V,-rs,-ring,-red,-our,-ours,-ouring,-oured
+savor:V.u
 savoriness:N
 savoring:N.u
 savorless:A.u
@@ -59762,7 +59760,7 @@ sectionalization:N.z
 sectionalize:V.z
 sectioned:A
 sector:N
-sector:V,-rs,-ring,-red
+sector:V
 sectoral:A
 sectorial:A
 secular:A
@@ -63711,7 +63709,7 @@ spongioblast:N
 spongioblastoma:N
 spongy:A.c
 sponsor:N
-sponsor:V,-rs,-ring,-red
+sponsor:V
 sponsorship:N
 spontaneity:N
 spontaneous:A
@@ -69777,7 +69775,6 @@ tremendously:Av
 tremolite:N
 tremolo:N
 tremor:N
-tremor:V
 tremulous:A
 tremulously:Av
 tremulousness:N
@@ -70504,7 +70501,7 @@ tutelage:N
 tutelar:A
 tutelary:A
 tutor:N
-tutor:V,-rs,-ring,-red
+tutor:V
 tutored:A
 tutorial:A
 tutorial:N
@@ -73889,7 +73886,7 @@ vapidity:N
 vapidly:Av
 vapidness:N
 vapor:N.u
-vapor:V,-rs,-ring,-red,-our,-ours,-ouring,-oured
+vapor:V.u
 vaporific:A
 vaporing:N
 vaporish:A
@@ -74013,7 +74010,7 @@ veal:N
 veau:N
 vector:A
 vector:N
-vector:V,-rs,-ring,-red
+vector:V
 vectorial:A
 vectorially:Av
 vectorize:V.z

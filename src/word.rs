@@ -441,7 +441,7 @@ fn consonant_end_repeat(s: &str) -> Option<char> {
     if let 'w' | 'x' = suffix.2 {
         return None;
     }
-    if let ('e', 'd') | ('e', 'n') | ('e', 'r') | ('o', 'n') =
+    if let ('e', 'd') | ('e', 'n') | ('e', 'r') | ('o', 'n') | ('o', 'r') =
         (suffix.1, suffix.2)
     {
         return None;
