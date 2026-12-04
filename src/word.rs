@@ -41,6 +41,8 @@ pub enum WordAttr {
     SingulareTantum,
     /// `t` Transitive verb or preposition
     Transitive,
+    /// `u` Alternate `or => our` spelling
+    AlternateU,
     /// `z` Alternate `z => s` spelling
     AlternateZ,
 }
@@ -132,6 +134,7 @@ impl TryFrom<char> for WordAttr {
             'p' => Ok(Self::PluraleTantum),
             's' => Ok(Self::SingulareTantum),
             't' => Ok(Self::Transitive),
+            'u' => Ok(Self::AlternateU),
             'z' => Ok(Self::AlternateZ),
             _ => Err(()),
         }
@@ -302,6 +305,16 @@ impl Lexeme {
         true
     }
 
+    /// Check if a word has alternate spelling form (`or => our`)
+    fn has_alternate_u(&self) -> bool {
+        for a in self.attr.chars() {
+            if let Ok(WordAttr::AlternateU) = WordAttr::try_from(a) {
+                return true;
+            }
+        }
+        false
+    }
+
     /// Check if a word has alternate spelling form (`z => s`)
     fn has_alternate_z(&self) -> bool {
         for a in self.attr.chars() {
@@ -346,6 +359,13 @@ impl Lexeme {
                 }
                 variants.extend(more);
             }
+        }
+        if self.has_alternate_u() {
+            let mut more = Vec::new();
+            for variant in &variants {
+                more.push(variant.replace("or", "our"));
+            }
+            variants.extend(more);
         }
         if self.has_alternate_z() {
             let mut more = Vec::new();

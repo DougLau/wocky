@@ -44,6 +44,7 @@ If any attributes are provided, they are preceded by a dot `.`:
 | `p`  | Plurale Tantum                 | _pants_, _scissors_
 | `s`  | Singulare Tantum               | _dust_, _information_
 | `t`  | Transitive verb or preposition |
+| `u`  | Alternate `-our`, etc. forms   | _color_ `=>` _colour_
 | `z`  | Alternate `-ize`, etc. forms   | _realize_ `=>` _realise_
 
 ### Inflected Forms
