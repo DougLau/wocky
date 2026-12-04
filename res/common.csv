@@ -14,6 +14,7 @@ Asian:N
 Atlantic:A
 August:N.n,-ts,Aug
 Australia:N.n
+Bacchic:A
 Bolognese:A
 Celsius:A
 Chinese:A
@@ -2132,8 +2133,8 @@ alliaceous:A
 alliance:N
 allice:N
 allied:A
+alligator:A
 alligator:N
-alligator:V
 alligatored:A
 alligatorfish:N
 allis:N
@@ -4051,7 +4052,7 @@ arc:V
 arcade:N
 arcadian:A
 arcane:A
-arcanum:N
+arcanum:N,-na
 arcdegree:N
 arced:A
 arcella:N
@@ -5530,21 +5531,18 @@ bacchanal:A
 bacchanal:N
 bacchanalia:N
 bacchanalian:A
-bacchant:N
+bacchant:A
+bacchant:N,-ts,-tes
 bacchante:N
 bacchantic:A
-bacchic:A
-bacciferous:A
-baccilar:A
-baccivorous:A
 baccy:N
 bach:V
+bachelor:A
 bachelor:N
-bachelor:V
+bachelordom:N
 bachelorette:N
 bachelorhood:N
-bacillar:A
-bacillary:A
+bacillary:A,-r
 bacilliform:A
 bacillus:N,-li
 bacitracin:N
@@ -12918,6 +12916,7 @@ clampdown:N
 clamshell:N
 clan:N
 clandestine:A
+clandestinely:Av
 clang:N
 clang:V
 clanger:N
@@ -12926,6 +12925,7 @@ clangor:N.u
 clangor:V.u
 clangoring:N
 clangorous:A
+clangorously:Av
 clank:N
 clank:V
 clanker:N
@@ -31063,7 +31063,9 @@ hectoliter:N
 hectolitre:N
 hectometer:N
 hectometre:N
+hector:N
 hector:V
+hectoringly:Av
 hedge:N
 hedge:V
 hedged:A
@@ -40183,8 +40185,6 @@ malnourishment:N
 malnutrition:N
 malobservation:N
 malocclusion:N
-malonylurea:N
-malope:N
 malodor:N.u
 malodorous:A.u
 malodorousness:N.u
@@ -48966,6 +48966,7 @@ pave:N
 pave:V
 paved:A
 pavement:N
+paver:N
 pavilion:N
 paving:N
 pavior:N.u
@@ -74802,6 +74803,7 @@ volunteer:A
 volunteer:N
 volunteer:V
 volunteerism:N
+voluntell:V,-ls,-ling,-told
 voluptuary:A
 voluptuary:N
 voluptuous:A
