@@ -1,3 +1,4 @@
+use std::fmt;
 use std::str::FromStr;
 
 /// Argot (dialect, jargon or vernacular)
@@ -42,6 +43,29 @@ impl FromStr for Argot {
             "scottish" => Ok(Scottish),
             "archaic" => Ok(Archaic),
             _ => Err(()),
+        }
+    }
+}
+
+impl fmt::Display for Argot {
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+        use Argot::*;
+        let argot = match self {
+            Common => "common",
+            Legal => "legal",
+            Scientific => "scientific",
+            Computing => "computing",
+            Botanical => "botanical",
+            Medical => "medical",
+            Offensive => "offensive",
+            Literary => "literary",
+            Scottish => "scottish",
+            Archaic => "archaic",
+        };
+        if let Some(width) = fmt.width() {
+            write!(fmt, "{argot:width$}")
+        } else {
+            write!(fmt, "{argot}")
         }
     }
 }

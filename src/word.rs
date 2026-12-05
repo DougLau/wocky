@@ -87,18 +87,32 @@ impl TryFrom<&str> for WordClass {
 
 impl fmt::Display for WordClass {
     fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        let wc = match self {
-            WordClass::Noun => "N",
-            WordClass::Verb => "V",
-            WordClass::Adjective => "A",
-            WordClass::Adverb => "Av",
-            WordClass::Preposition => "P",
-            WordClass::Pronoun => "Pn",
-            WordClass::Conjunction => "C",
-            WordClass::Determiner => "D",
-            WordClass::Interjection => "I",
+        use WordClass::*;
+        let wc = match (self, fmt.alternate()) {
+            (Noun, false) => "N",
+            (Noun, true) => "Noun",
+            (Verb, false) => "V",
+            (Verb, true) => "Verb",
+            (Adjective, false) => "A",
+            (Adjective, true) => "Adj",
+            (Adverb, false) => "Av",
+            (Adverb, true) => "Adv",
+            (Preposition, false) => "P",
+            (Preposition, true) => "Prep",
+            (Pronoun, false) => "Pn",
+            (Pronoun, true) => "Pron",
+            (Conjunction, false) => "C",
+            (Conjunction, true) => "Conj",
+            (Determiner, false) => "D",
+            (Determiner, true) => "Det",
+            (Interjection, false) => "I",
+            (Interjection, true) => "Intj",
         };
-        write!(fmt, "{wc}")
+        if let Some(width) = fmt.width() {
+            write!(fmt, "{wc:>width$}")
+        } else {
+            write!(fmt, "{wc}")
+        }
     }
 }
 

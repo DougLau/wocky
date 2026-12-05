@@ -77,15 +77,48 @@ impl IntoIterator for Lexicon {
 
 impl fmt::Display for Lexicon {
     fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        writeln!(fmt, "• Word forms: {}", self.forms().count())?;
-        writeln!(fmt, "• Lexeme entries: {}", self.words.len())?;
-        for wc in WordClass::all() {
-            writeln!(
-                fmt,
-                "  • {wc}: {}",
-                self.iter().filter(|lx| lx.word_class() == *wc).count()
-            )?;
+        let widths: Vec<_> = WordClass::all()
+            .iter()
+            .map(|wc| {
+                let count =
+                    self.iter().filter(|lx| lx.word_class() == *wc).count();
+                let width = count.checked_ilog10().unwrap_or(0) + 1;
+                4.max(width as usize)
+            })
+            .collect();
+        write!(fmt, "Argot     ")?;
+        for (wc, width) in WordClass::all().iter().zip(&widths) {
+            write!(fmt, " | {wc:>#width$}")?;
         }
+        writeln!(fmt, " | Total")?;
+        write!(fmt, "----------")?;
+        for (_wc, width) in WordClass::all().iter().zip(&widths) {
+            write!(fmt, "-|{:-<width$}-", "-")?;
+        }
+        writeln!(fmt, "-|------")?;
+        for argot in Argot::all() {
+            write!(fmt, "{argot:10}")?;
+            for (wc, width) in WordClass::all().iter().zip(&widths) {
+                let count = self
+                    .iter()
+                    .filter(|lx| {
+                        lx.word_class() == *wc && lx.argot() == Some(*argot)
+                    })
+                    .count();
+                write!(fmt, " | {count:width$}")?;
+            }
+            let count =
+                self.iter().filter(|lx| lx.argot() == Some(*argot)).count();
+            writeln!(fmt, " | {count:5}")?;
+        }
+        write!(fmt, "*any*     ")?;
+        for (wc, width) in WordClass::all().iter().zip(&widths) {
+            let count = self.iter().filter(|lx| lx.word_class() == *wc).count();
+            write!(fmt, " | {count:width$}")?;
+        }
+        let count = self.words.len();
+        writeln!(fmt, " | {count:5}")?;
+        writeln!(fmt, "\nTotal word forms: {}", self.forms().count())?;
         Ok(())
     }
 }
