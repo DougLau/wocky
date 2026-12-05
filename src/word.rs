@@ -37,6 +37,8 @@ pub enum WordAttr {
     Proper,
     /// `p`: Plurale Tantum (e.g. "pants" or "scissors")
     PluraleTantum,
+    /// `r` Alternate `er => re` spelling
+    AlternateR,
     /// `s`: Singulare Tantum (e.g. "dust" or "information")
     SingulareTantum,
     /// `t` Transitive verb or preposition
@@ -132,6 +134,7 @@ impl TryFrom<char> for WordAttr {
             'c' => Ok(Self::Comparative),
             'n' => Ok(Self::Proper),
             'p' => Ok(Self::PluraleTantum),
+            'r' => Ok(Self::AlternateR),
             's' => Ok(Self::SingulareTantum),
             't' => Ok(Self::Transitive),
             'u' => Ok(Self::AlternateU),
@@ -305,6 +308,16 @@ impl Lexeme {
         true
     }
 
+    /// Check if a word has alternate spelling form (`er => re`)
+    fn has_alternate_r(&self) -> bool {
+        for a in self.attr.chars() {
+            if let Ok(WordAttr::AlternateR) = WordAttr::try_from(a) {
+                return true;
+            }
+        }
+        false
+    }
+
     /// Check if a word has alternate spelling form (`or => our`)
     fn has_alternate_u(&self) -> bool {
         for a in self.attr.chars() {
@@ -359,6 +372,22 @@ impl Lexeme {
                 }
                 variants.extend(more);
             }
+        }
+        if self.has_alternate_r() {
+            let mut more = Vec::new();
+            for variant in &variants {
+                if variant.contains("ere") {
+                    // variant for words like "centered"
+                    more.push(variant.replacen("ere", "re", 1));
+                } else if variant.contains("eri") {
+                    // variant for words like "centering"
+                    more.push(variant.replacen("eri", "ri", 1));
+                } else {
+                    // only replace once, for words like "theatergoer"
+                    more.push(variant.replacen("er", "re", 1));
+                }
+            }
+            variants.extend(more);
         }
         if self.has_alternate_u() {
             let mut more = Vec::new();

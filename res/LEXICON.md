@@ -42,6 +42,7 @@ If any attributes are provided, they are preceded by a dot `.`:
 | `c`  | Comparative inflected forms    | _big_ `=>` _bigger_ `=>` _biggest_
 | `n`  | Proper (name) noun             | _Monday_
 | `p`  | Plurale Tantum                 | _pants_, _scissors_
+| `r`  | Alternate `-re`, etc. forms    | _center_, _centre_
 | `s`  | Singulare Tantum               | _dust_, _information_
 | `t`  | Transitive verb or preposition |
 | `u`  | Alternate `-our`, etc. forms   | _color_ `=>` _colour_
