@@ -1,6 +1,7 @@
 use crate::argot::Argot;
-use crate::word::Lexeme;
+use crate::word::{Lexeme, WordClass};
 use std::collections::HashMap;
+use std::fmt;
 use std::sync::LazyLock;
 
 /// Static lexicon
@@ -71,6 +72,21 @@ impl IntoIterator for Lexicon {
     fn into_iter(mut self) -> Self::IntoIter {
         self.words.sort();
         self.words.into_iter()
+    }
+}
+
+impl fmt::Display for Lexicon {
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+        writeln!(fmt, "• Word forms: {}", self.forms().count())?;
+        writeln!(fmt, "• Lexeme entries: {}", self.words.len())?;
+        for wc in WordClass::all() {
+            writeln!(
+                fmt,
+                "  • {wc}: {}",
+                self.iter().filter(|lx| lx.word_class() == *wc).count()
+            )?;
+        }
+        Ok(())
     }
 }
 

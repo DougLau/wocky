@@ -103,6 +103,20 @@ impl fmt::Display for WordClass {
 }
 
 impl WordClass {
+    pub fn all() -> &'static [Self] {
+        &[
+            WordClass::Noun,
+            WordClass::Verb,
+            WordClass::Adjective,
+            WordClass::Adverb,
+            WordClass::Preposition,
+            WordClass::Pronoun,
+            WordClass::Conjunction,
+            WordClass::Determiner,
+            WordClass::Interjection,
+        ]
+    }
+
     /// Build regular inflected forms
     fn build_regular_forms(self, lex: &Lexeme, lemma: &str) -> Vec<String> {
         let mut forms = Vec::new();

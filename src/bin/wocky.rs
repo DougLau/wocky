@@ -277,8 +277,8 @@ fn main() -> Result<()> {
         None => {
             if let Some(word) = args.word {
                 lookup_word(&word);
-            } else if let Err(e) = Args::from_args(&["wocky"], &["--help"]) {
-                eprintln!("{}", e.output);
+            } else if Args::from_args(&["wocky"], &["--help"]).is_err() {
+                eprintln!("Lexicon Summary\n\n{}", lex::builtin());
             }
         }
     }
