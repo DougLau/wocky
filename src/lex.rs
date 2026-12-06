@@ -78,8 +78,10 @@ impl IntoIterator for Lexicon {
 
 impl fmt::Display for Lexicon {
     fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
-        let cyan_bold = Style::new().bright_cyan().bold();
-        let bright_bold = Style::new().bright().bold();
+        let cyan = Style::new().bright_cyan().bold();
+        let yellow = Style::new().bright_yellow().bold();
+        let bright = Style::new().bright().bold();
+        let dim = Style::new().dim();
         let widths: Vec<_> = WordClass::all()
             .iter()
             .map(|wc| {
@@ -89,18 +91,18 @@ impl fmt::Display for Lexicon {
                 4.max(width as usize)
             })
             .collect();
-        write!(fmt, "Argot     ")?;
+        write!(fmt, "{}     ", "Argot".paint(yellow))?;
         for (wc, width) in WordClass::all().iter().zip(&widths) {
-            write!(fmt, " | {:>#width$}", wc.paint(cyan_bold))?;
+            write!(fmt, " | {:>#width$}", wc.paint(cyan))?;
         }
-        writeln!(fmt, " | {}", "Total".paint(bright_bold))?;
+        writeln!(fmt, " | {}", "Total".paint(bright))?;
         write!(fmt, "----------")?;
         for (_wc, width) in WordClass::all().iter().zip(&widths) {
             write!(fmt, "-|{:-<width$}-", "-")?;
         }
         writeln!(fmt, "-|------")?;
         for argot in Argot::all() {
-            write!(fmt, "{argot:10}")?;
+            write!(fmt, "{:10}", argot.paint(yellow))?;
             for (wc, width) in WordClass::all().iter().zip(&widths) {
                 let count = self
                     .iter()
@@ -108,19 +110,23 @@ impl fmt::Display for Lexicon {
                         lx.word_class() == *wc && lx.argot() == Some(*argot)
                     })
                     .count();
-                write!(fmt, " | {count:width$}")?;
+                if count > 0 {
+                    write!(fmt, " | {count:width$}")?;
+                } else {
+                    write!(fmt, " | {:width$}", count.paint(dim))?;
+                }
             }
             let count =
                 self.iter().filter(|lx| lx.argot() == Some(*argot)).count();
-            writeln!(fmt, " | {:5}", count.paint(bright_bold))?;
+            writeln!(fmt, " | {:5}", count.paint(bright))?;
         }
-        write!(fmt, "{}     ", "*any*".paint(bright_bold))?;
+        write!(fmt, "{}     ", "*any*".paint(bright))?;
         for (wc, width) in WordClass::all().iter().zip(&widths) {
             let count = self.iter().filter(|lx| lx.word_class() == *wc).count();
-            write!(fmt, " | {:width$}", count.paint(bright_bold))?;
+            write!(fmt, " | {:width$}", count.paint(bright))?;
         }
         let count = self.words.len();
-        writeln!(fmt, " | {:5}", count.paint(bright_bold))?;
+        writeln!(fmt, " | {:5}", count.paint(bright))?;
         writeln!(fmt, "\nTotal word forms: {}", self.forms().count())?;
         Ok(())
     }
