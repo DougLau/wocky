@@ -6,16 +6,16 @@ use std::str::FromStr;
 pub enum Argot {
     /// Common, everyday
     Common,
-    /// Legal jargon
-    Legal,
+    /// Taxonomy (biology) jargon
+    Taxonomy,
+    /// Medical jargon
+    Medical,
     /// Scientific jargon
     Scientific,
     /// Computing jargon
     Computing,
-    /// Biology jargon
-    Biology,
-    /// Medical jargon
-    Medical,
+    /// Legal jargon
+    Legal,
     /// Offensive words
     Offensive,
     /// Literary (rarely used in everyday speech)
@@ -33,11 +33,11 @@ impl FromStr for Argot {
         use Argot::*;
         match s {
             "common" => Ok(Common),
-            "legal" => Ok(Legal),
+            "taxonomy" => Ok(Taxonomy),
+            "medical" => Ok(Medical),
             "scientific" => Ok(Scientific),
             "computing" => Ok(Computing),
-            "biology" => Ok(Biology),
-            "medical" => Ok(Medical),
+            "legal" => Ok(Legal),
             "offensive" => Ok(Offensive),
             "literary" => Ok(Literary),
             "scottish" => Ok(Scottish),
@@ -52,11 +52,11 @@ impl fmt::Display for Argot {
         use Argot::*;
         let argot = match self {
             Common => "common",
-            Legal => "legal",
+            Taxonomy => "taxonomy",
+            Medical => "medical",
             Scientific => "scientific",
             Computing => "computing",
-            Biology => "biology",
-            Medical => "medical",
+            Legal => "legal",
             Offensive => "offensive",
             Literary => "literary",
             Scottish => "scottish",
@@ -75,7 +75,7 @@ impl Argot {
     pub fn all() -> &'static [Self] {
         use Argot::*;
         &[
-            Common, Legal, Scientific, Computing, Biology, Medical, Offensive,
+            Common, Taxonomy, Medical, Scientific, Computing, Legal, Offensive,
             Literary, Scottish, Archaic,
         ]
     }
@@ -85,11 +85,11 @@ impl Argot {
         use Argot::*;
         match self {
             Common => include_str!("../res/common.csv"),
-            Legal => include_str!("../res/legal.csv"),
+            Taxonomy => include_str!("../res/taxonomy.csv"),
+            Medical => include_str!("../res/medical.csv"),
             Scientific => include_str!("../res/scientific.csv"),
             Computing => include_str!("../res/computing.csv"),
-            Biology => include_str!("../res/biology.csv"),
-            Medical => include_str!("../res/medical.csv"),
+            Legal => include_str!("../res/legal.csv"),
             Offensive => include_str!("../res/offensive.csv"),
             Literary => include_str!("../res/literary.csv"),
             Scottish => include_str!("../res/scottish.csv"),
