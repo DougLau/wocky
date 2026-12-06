@@ -12,8 +12,8 @@ pub enum Argot {
     Scientific,
     /// Computing jargon
     Computing,
-    /// Botanical jargon
-    Botanical,
+    /// Biology jargon
+    Biology,
     /// Medical jargon
     Medical,
     /// Offensive words
@@ -36,7 +36,7 @@ impl FromStr for Argot {
             "legal" => Ok(Legal),
             "scientific" => Ok(Scientific),
             "computing" => Ok(Computing),
-            "botanical" => Ok(Botanical),
+            "biology" => Ok(Biology),
             "medical" => Ok(Medical),
             "offensive" => Ok(Offensive),
             "literary" => Ok(Literary),
@@ -55,7 +55,7 @@ impl fmt::Display for Argot {
             Legal => "legal",
             Scientific => "scientific",
             Computing => "computing",
-            Botanical => "botanical",
+            Biology => "biology",
             Medical => "medical",
             Offensive => "offensive",
             Literary => "literary",
@@ -75,8 +75,8 @@ impl Argot {
     pub fn all() -> &'static [Self] {
         use Argot::*;
         &[
-            Common, Legal, Scientific, Computing, Botanical, Medical,
-            Offensive, Literary, Scottish, Archaic,
+            Common, Legal, Scientific, Computing, Biology, Medical, Offensive,
+            Literary, Scottish, Archaic,
         ]
     }
 
@@ -88,7 +88,7 @@ impl Argot {
             Legal => include_str!("../res/legal.csv"),
             Scientific => include_str!("../res/scientific.csv"),
             Computing => include_str!("../res/computing.csv"),
-            Botanical => include_str!("../res/botanical.csv"),
+            Biology => include_str!("../res/biology.csv"),
             Medical => include_str!("../res/medical.csv"),
             Offensive => include_str!("../res/offensive.csv"),
             Literary => include_str!("../res/literary.csv"),
