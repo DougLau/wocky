@@ -3,6 +3,7 @@ use crate::word::{Lexeme, WordClass};
 use std::collections::HashMap;
 use std::fmt;
 use std::sync::LazyLock;
+use yansi::{Paint, Style};
 
 /// Static lexicon
 static LEXICON: LazyLock<Lexicon> = LazyLock::new(make_builtin);
@@ -77,6 +78,8 @@ impl IntoIterator for Lexicon {
 
 impl fmt::Display for Lexicon {
     fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+        let cyan_bold = Style::new().bright_cyan().bold();
+        let bright_bold = Style::new().bright().bold();
         let widths: Vec<_> = WordClass::all()
             .iter()
             .map(|wc| {
@@ -88,9 +91,9 @@ impl fmt::Display for Lexicon {
             .collect();
         write!(fmt, "Argot     ")?;
         for (wc, width) in WordClass::all().iter().zip(&widths) {
-            write!(fmt, " | {wc:>#width$}")?;
+            write!(fmt, " | {:>#width$}", wc.paint(cyan_bold))?;
         }
-        writeln!(fmt, " | Total")?;
+        writeln!(fmt, " | {}", "Total".paint(bright_bold))?;
         write!(fmt, "----------")?;
         for (_wc, width) in WordClass::all().iter().zip(&widths) {
             write!(fmt, "-|{:-<width$}-", "-")?;
@@ -109,15 +112,15 @@ impl fmt::Display for Lexicon {
             }
             let count =
                 self.iter().filter(|lx| lx.argot() == Some(*argot)).count();
-            writeln!(fmt, " | {count:5}")?;
+            writeln!(fmt, " | {:5}", count.paint(bright_bold))?;
         }
-        write!(fmt, "*any*     ")?;
+        write!(fmt, "{}     ", "*any*".paint(bright_bold))?;
         for (wc, width) in WordClass::all().iter().zip(&widths) {
             let count = self.iter().filter(|lx| lx.word_class() == *wc).count();
-            write!(fmt, " | {count:width$}")?;
+            write!(fmt, " | {:width$}", count.paint(bright_bold))?;
         }
         let count = self.words.len();
-        writeln!(fmt, " | {count:5}")?;
+        writeln!(fmt, " | {:5}", count.paint(bright_bold))?;
         writeln!(fmt, "\nTotal word forms: {}", self.forms().count())?;
         Ok(())
     }
