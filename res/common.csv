@@ -31,6 +31,7 @@ Dr:N.n
 Earl:N.n
 Earth:N.n
 Easter:N.n
+Edam:N.n
 English:A
 English:N
 Esq:N.n
@@ -75,6 +76,7 @@ Mercurial:A
 Mercury:N.n
 Michaelmas:N
 Midwest:N.n
+Mimolette:N.n
 Miss:N.n
 Mister:N.n
 Monday:N.n,-ys,Mon
@@ -7079,7 +7081,7 @@ biannual:A
 biannually:Av
 bias:A
 bias:N
-bias:V
+bias:V,-ses,-sing,-sed,-sses,-ssing,-ssed
 biased:A
 biathlete:N
 biathlon:N
@@ -9737,6 +9739,7 @@ burro:N
 burrow:N
 burrow:V
 burrower:N
+burrowing:N
 burry:A.c
 bursa:N,-as,-ae
 bursal:A
@@ -10907,6 +10910,7 @@ carpetbaggery:N
 carpetbagging:A
 carpeted:A
 carpeting:N
+carpetless:A
 carpetweed:N
 carping:A
 carping:N
@@ -12341,8 +12345,7 @@ chivalrousness:N
 chivalry:N
 chivaree:N
 chive:N
-chivvy:V
-chivy:V
+chivvy:V,-vies,-ying,-vied,chivy,chivies,chivying,chivied,chivey,chiveys,chiveying,chiveyed
 chlamydeous:A
 chlamydia:N,-ae
 chlamydial:A
@@ -19595,6 +19598,7 @@ dinkey:N
 dinky:A.c
 dinky:N
 dinner:N
+dinnerless:A
 dinnertime:N
 dinnerware:N
 dinoceras:N
@@ -29183,6 +29187,9 @@ governable:A
 governance:N
 governed:N
 governess:N
+governess:V
+governessing:N
+governessy:A
 governing:A
 governing:N
 government:N
@@ -29558,6 +29565,8 @@ griddle:V
 griddlecake:N
 gridiron:N
 gridlock:N
+gridlock:V
+gridlocked:A
 grief:N
 grievance:N
 grieve:V
@@ -29784,6 +29793,7 @@ gruff:A.c
 gruffly:Av
 gruffness:N
 grugru:N
+grulla:N,-as,-lo,-los
 grumble:N
 grumble:V
 grumbler:N
@@ -30068,7 +30078,6 @@ gynophobia:N
 gynophore:N
 gynostegium:N,-ia
 gypsum:N
-gypsy:N
 gypsyweed:N
 gypsywort:N
 gyral:A
@@ -33863,6 +33872,7 @@ inarguably:Av
 inarticulate:A
 inarticulately:Av
 inartistic:A
+inartistically:Av
 inasmuch:C
 inattention:N
 inattentive:A
@@ -39390,6 +39400,7 @@ loverly:A.c
 lovesick:A
 lovesickness:N
 lovesome:A
+lovestruck:A
 lovey:N
 loving:A
 lovingly:Av
@@ -40035,6 +40046,7 @@ malamute:N
 malanga:N
 malapert:A
 malaphor:N
+malappropriated:A
 malaprop:N
 malapropism:N
 malapropos:A
@@ -51258,6 +51270,7 @@ podiatry:N
 podium:N,-ms,-ia
 podlike:A
 podocarp:N
+podsnappery:N,-res
 podsol:N
 podzol:N
 poeciliid:N
@@ -53316,6 +53329,7 @@ protect:V
 protectant:N
 protected:A
 protecting:A
+protectingly:Av
 protection:N
 protectionism:N
 protectionist:N
@@ -60530,6 +60544,7 @@ shaved:A
 shaven:A
 shaver:N
 shaving:N
+shawarma:N
 shawl:N
 shawm:N
 shawny:N
@@ -63068,6 +63083,8 @@ spadix:N,-ices
 spaghetti:N
 spaghettini:N
 spall:N
+spall:V
+spallable:A
 spallation:N
 spam:N
 spam:V
@@ -63779,6 +63796,9 @@ spumoni:N
 spumous:A
 spumy:A.c
 spunk:N
+spunk:V
+spunkily:Av
+spunkiness:N
 spunky:A.c
 spur:N
 spur:V
@@ -71858,6 +71878,7 @@ unfrock:V
 unfrosted:A
 unfrozen:A
 unfruitful:A
+unfruitfully:Av
 unfueled:A
 unfulfilled:A
 unfunctional:A
@@ -72900,6 +72921,7 @@ unskilled:A
 unskillful:A
 unskillfulness:N
 unsleeping:A
+unsling:V,-gs,-ging,-lung
 unsloped:A
 unsmiling:A
 unsmilingly:Av
@@ -74103,7 +74125,7 @@ verklempt:A
 vermicelli:N
 vermicide:N
 vermicular:A
-vermiculate:A
+vermiculate:A,-ed
 vermiculate:V
 vermiculated:A
 vermiculation:N
@@ -75347,6 +75369,7 @@ weekly:A
 weekly:Av
 weekly:N
 weeknight:N
+weel:N
 ween:V
 weeness:N
 weenie:N
@@ -75890,6 +75913,7 @@ wildfire:N
 wildflower:N
 wildfowl:N
 wilding:N
+wildland:N
 wildlife:N.s
 wildly:Av
 wildness:N
