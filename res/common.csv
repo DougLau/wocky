@@ -64,6 +64,7 @@ Jupiter:N.n
 Kafkaesque:A
 Lady:N.n
 Lord:N.n
+MacGyver:V
 Machiavellian:A
 Machiavellianism:N
 Mama:N.n
@@ -639,6 +640,7 @@ accrual:N
 accrue:V
 accrued:A
 accruement:N
+accubation:N
 acculturate:V
 acculturation:N
 acculturational:A
@@ -1864,7 +1866,8 @@ akimbo:Av
 akin:A
 akinesia:N
 akinesis:N
-akvavit:N
+akrasia:N
+akvavit:N,-ts,aquavit,aquavits
 ala:N
 alabaster:N
 alabastrine:A
@@ -2336,7 +2339,7 @@ alveolate:A
 alveolitis:N
 alveolus:N,-li
 alvine:A
-always:Av
+always:Av,-y
 alyssum:N
 amadavat:N
 amah:N
@@ -3701,6 +3704,7 @@ apogamy:N
 apogean:A
 apogee:N
 apojove:N
+apolaustic:A
 apolemia:N
 apolitical:A
 apologetic:A
@@ -3972,7 +3976,6 @@ aquatic:A
 aquatic:N
 aquatint:N
 aquatint:V
-aquavit:N
 aqueduct:N
 aqueous:A
 aquicultural:A
@@ -7817,6 +7820,7 @@ blaze:V
 blazer:N
 blazing:A
 blazing:N
+blazingly:Av
 blazon:N
 blazon:V
 blazonry:N
@@ -10588,6 +10592,7 @@ capitate:A
 capitate:N
 capitation:N
 capitol:N
+capitonym:N
 capitulant:N
 capitular:A
 capitulary:A
@@ -13917,6 +13922,7 @@ combative:A
 combatively:Av
 combativeness:N
 combativity:N
+combe:N,-es,coombe,coombes,coomb,coombs
 combed:A
 comber:N
 combinable:A
@@ -16263,6 +16269,7 @@ crashing:A
 crashout:N
 crass:A.c
 crassitude:N
+crassly:Av
 crassness:N
 crate:N
 crate:V
@@ -17836,6 +17843,7 @@ decalcify:V
 decalcomania:N
 decalescence:N
 decaliter:N.r
+decalogue:N
 decameter:N.r
 decamp:V
 decampment:N
@@ -20475,7 +20483,6 @@ divergence:N
 divergency:N
 divergent:A
 diverging:A
-divers:A
 diverse:A
 diversely:Av
 diverseness:N
@@ -22388,6 +22395,8 @@ eluate:N
 elucidate:V
 elucidation:N
 elucidative:A
+elucubrate:V
+elucubration:N
 elude:V
 eluding:N
 elusion:N
@@ -25513,6 +25522,10 @@ fictive:A
 ficus:N
 fiddle:N
 fiddle:V
+fiddle-faddle:I
+fiddle-faddle:N
+fiddle-faddle:V
+fiddle-faddler:N
 fiddledeedee:I,-lededee,-le-de-dee
 fiddlehead:N
 fiddleneck:N
@@ -27517,6 +27530,7 @@ fumble:N
 fumble:V
 fumbler:N
 fumbling:A
+fumblingly:Av
 fume:N
 fume:V
 fumed:A
@@ -29747,6 +29761,7 @@ grouseberry:N
 grouser:N
 grout:N
 grout:V
+groutfit:N
 grove:N
 grovel:V
 groveler:N
@@ -36477,6 +36492,7 @@ jocular:Av
 jocularity:N
 jocund:A
 jocundity:N
+jocundly:Av
 jodhpur:N
 joewood:N
 joey:N
@@ -37023,7 +37039,6 @@ kidskin:N
 kielbasa:N,-as,-sy
 kieselguhr:N
 kieserite:N
-kike:N
 kildeer:N
 kilderkin:N
 kiley:N
@@ -37055,6 +37070,7 @@ kiloton:N
 kilovolt:N
 kilowatt:N
 kilt:N
+kilt:V
 kilter:N
 kimberlite:N
 kimchi:N
@@ -39479,6 +39495,7 @@ lucrativeness:N
 lucre:N
 lucubrate:V
 lucubration:N
+lucubrator:N
 luculent:A
 lucullan:A
 ludic:A
@@ -39734,6 +39751,7 @@ macadamia:N
 macadamize:V.z
 macamba:N
 macaque:N
+macarism:N
 macaroni:N
 macaronic:A
 macaroon:N
@@ -42219,6 +42237,7 @@ misdiagnosis:N
 misdirect:V
 misdirection:N
 misdo:V,-oes,-oing,-did,-one
+misdoing:N
 misdoubt:N
 misdoubt:V
 miser:N
@@ -42336,6 +42355,9 @@ missing:A
 mission:N
 missionary:N
 missioner:N
+missionization:N.z
+missionize:V.z
+missionizer:N.z
 missis:N
 missish:A
 missive:N
@@ -43345,7 +43367,6 @@ mujik:N
 mujtihad:N
 mukataa:N
 mukluk:N
-mulatto:N,-oes,-os
 mulberry:N
 mulch:N
 mulch:V
@@ -43368,6 +43389,7 @@ muller:N
 mullet:N
 mulligan:N
 mulligatawny:N
+mulligrubs:N.p,-lygrubs,mollygrubs
 mullion:N
 mullioned:A
 mulloway:N
@@ -44272,9 +44294,6 @@ negotiator:N
 negotiatress:N
 negotiatrix:N
 negritude:N
-negro:A
-negro:N,-oes
-negroid:A
 negus:N
 neif:N
 neigh:N
@@ -45462,6 +45481,8 @@ normalize:V.z
 normalizer:N.z
 normally:Av
 normative:A
+normcore:A
+normcore:N
 normie:N
 normotensive:A
 normothermia:N
@@ -49018,6 +49039,7 @@ peculator:N
 peculiar:A
 peculiarity:N
 peculiarly:Av
+pecuniarily:Av
 pecuniary:A
 pedagogic:A
 pedagogical:A
@@ -49572,7 +49594,6 @@ permute:V
 pernicious:A
 perniciously:Av
 perniciousness:N
-pernickety:A
 pernio:N
 peroneal:A
 peroneus:N
@@ -49619,7 +49640,8 @@ persistency:N
 persistent:A
 persistently:Av
 persisting:A
-persnickety:A
+persnicketiness:N
+persnickety:A,pernickety
 person:N,people,-ns
 persona:N,-næ,-ae,-as
 personable:A
@@ -52670,6 +52692,7 @@ pride:N
 pride:V
 prideful:A
 pridefulness:N
+prie-dieu:N,-ux
 prier:N
 priest:N
 priestcraft:N
@@ -54536,7 +54559,6 @@ quo:N
 quodlibet:N
 quoin:N
 quoit:N
-quondam:A
 quorate:A
 quorum:N,-ra,-ms
 quota:N
@@ -54609,7 +54631,7 @@ rack:N
 rack:V
 racker:N
 racket:N
-racket:V
+racket:V,-ts,-ting,-ted
 racketeer:N
 racketeer:V
 racketeering:N
@@ -58308,6 +58330,7 @@ saintliness:N
 saintly:A.c
 sake:N
 saki:N
+sal:N
 salaah:N
 salaam:N
 salaam:V
@@ -60204,6 +60227,7 @@ sertularian:N
 serum:N
 serval:N
 servant:N
+servantless:A
 serve:N
 serve:V
 server:N
@@ -60964,7 +60988,7 @@ shred:V,-ds,-dding,-dded
 shredded:A
 shredder:N
 shrew:N
-shrewd:A
+shrewd:A.c
 shrewdly:Av
 shrewdness:N
 shrewish:A
@@ -62804,6 +62828,7 @@ sonority:N
 sonorous:A
 sonorously:Av
 sonorousness:N
+sonship:N
 sonsie:A.c
 sonsy:A.c
 soon:Av
@@ -70994,6 +71019,7 @@ unbranching:A
 unbranded:A
 unbreakable:A
 unbreakableness:N
+unbribable:A
 unbridgeable:A
 unbridled:A
 unbroken:A
@@ -71019,6 +71045,7 @@ uncanny:A.c
 uncap:V
 uncapped:A
 uncarbonated:A
+uncared:A
 uncaring:A
 uncarpeted:A
 uncarved:A
@@ -71209,6 +71236,7 @@ uncontaminated:A
 uncontaminating:A
 uncontested:A
 uncontracted:A
+uncontradicted:A
 uncontrived:A
 uncontrollable:A
 uncontrollably:Av
@@ -71608,6 +71636,7 @@ undomesticated:A
 undone:A
 undoubted:A
 undoubtedly:Av
+undoubting:A
 undrafted:A
 undrained:A
 undramatic:A
@@ -71752,6 +71781,7 @@ unexpressible:A
 unexpressive:A
 unexpurgated:A
 unextended:A
+unfaced:A
 unfaceted:A
 unfading:A
 unfailing:A
@@ -72005,6 +72035,7 @@ unhopeful:A
 unhorse:V
 unhostile:A
 unhuman:A
+unhumbled:A
 unhumorous:A
 unhurried:A
 unhurriedly:Av
@@ -72205,6 +72236,7 @@ unlabeled:A
 unlabelled:A
 unlace:V
 unlaced:A
+unlade:V,-es,-ding,-ed,-en
 unladylike:A
 unlamented:A
 unlash:V
@@ -72908,6 +72940,7 @@ unshoed:A
 unshorn:A
 unshrinkable:A
 unshrinking:A
+unshriven:A
 unshuttered:A
 unsighted:A
 unsightliness:N
@@ -72964,6 +72997,7 @@ unspecialized:A.z
 unspecific:A
 unspecified:A
 unspectacular:A
+unspeculative:A
 unspell:V
 unspent:A
 unspoiled:A
@@ -73085,6 +73119,8 @@ untactful:A
 untagged:A
 untainted:A
 untalkative:A
+untamable:A
+untamably:Av
 untamed:A
 untangle:V
 untangled:A
@@ -73101,6 +73137,7 @@ untechnical:A
 untell:V,-ls,-ling,untold
 untellable:A
 untempered:A
+untempted:A
 untempting:A
 untenable:A
 untenanted:A
@@ -76389,6 +76426,7 @@ workweek:N
 workwoman:N,-men
 world:A
 world:N
+worldless:A
 worldliness:N
 worldly:A.c
 worldview:N
@@ -76467,7 +76505,7 @@ wrangle:V
 wrangler:N
 wrangling:N
 wrap:N
-wrap:V
+wrap:V,-ps,-pping,-pped,-pt
 wraparound:N
 wrapped:A
 wrapper:N

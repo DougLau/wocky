@@ -3,6 +3,10 @@ Asiatic:N
 Chink:N
 Gipsy:N
 Gypsy:N
+Negress:N
+Negro:A
+Negro:N,-oes
+Negroid:A
 arse:N
 arse:V
 arsehole:N
@@ -10,8 +14,8 @@ ass:Av
 ass:N
 asshole:N
 batshit:A
-bomboclat:A,bomboclaat
-bomboclat:N,-ts,bomboclaat,bomboclaats
+bomboclat:A,-aat
+bomboclat:N,-ts,-aat,-aats
 bullshit:N
 bullshit:V
 bullshitter:N
@@ -41,6 +45,7 @@ gyp:V
 gypper:N
 gypster:N
 horseshit:N
+kike:N
 mindfuck:N
 mindfuck:V
 mindfucked:A
@@ -48,6 +53,7 @@ mindfucker:N
 mindfucking:N
 motherfucker:N
 motherfucking:A
+mulatto:N,-oes,-os
 nad:N
 nigga:N,-as,-az
 niggard:A
