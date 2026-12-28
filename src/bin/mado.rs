@@ -40,7 +40,10 @@ fn spacing(word1: &str, word2: &str) -> usize {
 
 /// Check if a word is an abbreviation ending in '.'
 fn is_abbrev(word: &str) -> bool {
-    word.ends_with("Mr.") || word.ends_with("Mrs.") || word.ends_with("Dr.")
+    word.ends_with('.') && word.chars().count() == 2
+        || word.ends_with("Mr.")
+        || word.ends_with("Mrs.")
+        || word.ends_with("Dr.")
 }
 
 /// Text line handler
@@ -61,22 +64,20 @@ impl Line {
     /// Get the last word
     fn last_word(&self) -> &str {
         match self.val.rsplit_once(' ') {
-            Some((_ln, word)) => word,
+            Some((_pre, word)) => word,
             None => &self.val,
         }
     }
 
-    /// Append a string to the line
-    fn append(&mut self, v: &str) {
-        for word in v.trim().split_whitespace() {
-            match self.delimiter {
-                Some(_d) => self.delimiter = None,
-                None => {
-                    for _ in 0..spacing(self.last_word(), word) {
-                        self.val.push(' ');
-                    }
+    /// Append text to the line
+    fn append(&mut self, text: &str) {
+        for word in text.trim().split_whitespace() {
+            if self.delimiter.is_none() {
+                for _ in 0..spacing(self.last_word(), word) {
+                    self.val.push(' ');
                 }
             }
+            self.delimiter = None;
             self.val.push_str(word);
         }
     }
@@ -122,7 +123,7 @@ impl Line {
         self.finish();
         let lines = match level {
             HeadingLevel::H1 => 0,
-            HeadingLevel::H3 => 3,
+            HeadingLevel::H3 => 2,
             _ => 1,
         };
         for _ in 0..lines {
@@ -134,7 +135,8 @@ impl Line {
     fn heading_end(&mut self, _level: HeadingLevel) {
         let val = self.val.as_str().trim();
         if !val.is_empty() {
-            let indent = (WIDTH.saturating_sub(val.len())) / 2;
+            let width = val.chars().count();
+            let indent = (WIDTH.saturating_sub(width)) / 2;
             for _ in 0..indent {
                 print!(" ");
             }
@@ -172,12 +174,14 @@ fn main() -> Result<()> {
             Event::End(TagEnd::Heading(level)) => {
                 line.heading_end(level);
             }
+            Event::HardBreak => line.delimiter("\n"),
             Event::Text(text) => line.append(&text),
             Event::Start(Tag::Emphasis) => line.delimiter(" _"),
             Event::End(TagEnd::Emphasis) => line.delimiter("_ "),
             Event::Start(Tag::Strong) => line.delimiter(" **"),
             Event::End(TagEnd::Strong) => line.delimiter("** "),
-            Event::End(TagEnd::Paragraph) => line.delimiter("\n\n"),
+            Event::Start(Tag::Paragraph) => line.delimiter("\n"),
+            Event::End(TagEnd::Paragraph) => line.delimiter("\n"),
             _ => {}
         }
         while let Some(val) = line.next_line() {
