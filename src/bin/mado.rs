@@ -13,17 +13,23 @@ fn spacing(word1: &str, word2: &str) -> usize {
     if word1.is_empty() {
         0
     } else {
-        let cap = word2
-            .chars()
-            .next()
-            .map(|c| c.is_uppercase())
-            .unwrap_or(false);
-        if word1.ends_with('.') && !is_abbrev(word1)
-            || word1.ends_with('?')
-            || word1.ends_with('!')
-            || cap && word1.ends_with(".”")
-            || cap && word1.ends_with("?”")
-            || cap && word1.ends_with("!”")
+        let mut cap = false;
+        for ch in word2.chars() {
+            if ch == '"' || ch == '“' || ch == '‘' {
+                continue;
+            }
+            if ch.is_uppercase() {
+                cap = true;
+            }
+            break;
+        }
+        if cap
+            && (word1.ends_with('.') && !is_abbrev(word1)
+                || word1.ends_with('?')
+                || word1.ends_with('!')
+                || word1.ends_with(".”")
+                || word1.ends_with("?”")
+                || word1.ends_with("!”"))
         {
             2
         } else {
