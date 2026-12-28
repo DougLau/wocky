@@ -6,7 +6,7 @@ use pulldown_cmark::{
 use std::io::{IsTerminal, Read, stdin};
 
 /// Character width
-const WIDTH: u32 = 72;
+const WIDTH: usize = 72;
 
 /// Get spacing between two words
 fn spacing(word1: &str, word2: &str) -> usize {
@@ -132,7 +132,15 @@ impl Line {
 
     /// End a heading
     fn heading_end(&mut self, _level: HeadingLevel) {
-        self.finish();
+        let val = self.val.as_str().trim();
+        if !val.is_empty() {
+            let indent = (WIDTH.saturating_sub(val.len())) / 2;
+            for _ in 0..indent {
+                print!(" ");
+            }
+            println!("{val}");
+        }
+        self.val.clear();
     }
 
     /// Finish the line
