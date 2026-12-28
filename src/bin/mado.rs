@@ -82,6 +82,43 @@ impl Line {
         }
     }
 
+    /// Start a heading
+    fn heading_start(&mut self, level: HeadingLevel) {
+        self.finish();
+        let lines = match level {
+            HeadingLevel::H1 => 3,
+            HeadingLevel::H2 => 2,
+            HeadingLevel::H3 => 1,
+            _ => 0,
+        };
+        for _ in 0..lines {
+            println!();
+        }
+    }
+
+    /// End a heading
+    fn heading_end(&mut self, level: HeadingLevel) {
+        let val = self.val.as_str().trim();
+        if !val.is_empty() {
+            let width = val.chars().count();
+            let indent = match level {
+                HeadingLevel::H6 => WIDTH.saturating_sub(width),
+                _ => (WIDTH.saturating_sub(width)) / 2,
+            };
+            for _ in 0..indent {
+                print!(" ");
+            }
+            println!("{val}");
+        }
+        self.val.clear();
+    }
+
+    /// Add a delimiter
+    fn delimiter(&mut self, d: &'static str) {
+        self.delimiter = Some(d);
+        self.val.push_str(d);
+    }
+
     /// Append text to the line
     fn append(&mut self, text: &str) {
         for word in text.trim().split_whitespace() {
@@ -101,12 +138,6 @@ impl Line {
             Some((_pre, word)) => word,
             None => &self.val,
         }
-    }
-
-    /// Add a delimiter
-    fn delimiter(&mut self, d: &'static str) {
-        self.delimiter = Some(d);
-        self.val.push_str(d);
     }
 
     /// Get end of line (byte offset)
@@ -137,37 +168,6 @@ impl Line {
         if let Some(i) = self.end() {
             self.val.replace_range(..=i, "");
         }
-    }
-
-    /// Start a heading
-    fn heading_start(&mut self, level: HeadingLevel) {
-        self.finish();
-        let lines = match level {
-            HeadingLevel::H1 => 3,
-            HeadingLevel::H2 => 2,
-            HeadingLevel::H3 => 1,
-            _ => 0,
-        };
-        for _ in 0..lines {
-            println!();
-        }
-    }
-
-    /// End a heading
-    fn heading_end(&mut self, level: HeadingLevel) {
-        let val = self.val.as_str().trim();
-        if !val.is_empty() {
-            let width = val.chars().count();
-            let indent = match level {
-                HeadingLevel::H6 => WIDTH.saturating_sub(width),
-                _ => (WIDTH.saturating_sub(width)) / 2,
-            };
-            for _ in 0..indent {
-                print!(" ");
-            }
-            println!("{val}");
-        }
-        self.val.clear();
     }
 
     /// Finish the line
