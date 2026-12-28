@@ -15,7 +15,7 @@ fn spacing(word1: &str, word2: &str) -> usize {
     } else {
         let mut cap = false;
         for ch in word2.chars() {
-            if ch == '"' || ch == '“' || ch == '‘' {
+            if ch == '"' || ch == '\'' || ch == '“' || ch == '‘' {
                 continue;
             }
             if ch.is_uppercase() {
@@ -58,13 +58,21 @@ impl Line {
         Line::default()
     }
 
+    /// Get the last word
+    fn last_word(&self) -> &str {
+        match self.val.rsplit_once(' ') {
+            Some((_ln, word)) => word,
+            None => &self.val,
+        }
+    }
+
     /// Append a string to the line
     fn append(&mut self, v: &str) {
         for word in v.trim().split_whitespace() {
             match self.delimiter {
                 Some(_d) => self.delimiter = None,
                 None => {
-                    for _ in 0..spacing(&self.val, word) {
+                    for _ in 0..spacing(self.last_word(), word) {
                         self.val.push(' ');
                     }
                 }
