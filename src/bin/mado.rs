@@ -61,11 +61,24 @@ impl Line {
         Line::default()
     }
 
-    /// Get the last word
-    fn last_word(&self) -> &str {
-        match self.val.rsplit_once(' ') {
-            Some((_pre, word)) => word,
-            None => &self.val,
+    /// Handle a markdown event
+    fn event(&mut self, ev: Event) {
+        match ev {
+            Event::Start(Tag::Heading { level, .. }) => {
+                self.heading_start(level);
+            }
+            Event::End(TagEnd::Heading(level)) => {
+                self.heading_end(level);
+            }
+            Event::HardBreak => self.delimiter("\n"),
+            Event::Text(text) => self.append(&text),
+            Event::Start(Tag::Emphasis) => self.delimiter(" _"),
+            Event::End(TagEnd::Emphasis) => self.delimiter("_ "),
+            Event::Start(Tag::Strong) => self.delimiter(" **"),
+            Event::End(TagEnd::Strong) => self.delimiter("** "),
+            Event::Start(Tag::Paragraph) => self.delimiter("\n"),
+            Event::End(TagEnd::Paragraph) => self.delimiter("\n"),
+            _ => {}
         }
     }
 
@@ -79,6 +92,14 @@ impl Line {
             }
             self.delimiter = None;
             self.val.push_str(word);
+        }
+    }
+
+    /// Get the last word
+    fn last_word(&self) -> &str {
+        match self.val.rsplit_once(' ') {
+            Some((_pre, word)) => word,
+            None => &self.val,
         }
     }
 
@@ -122,9 +143,10 @@ impl Line {
     fn heading_start(&mut self, level: HeadingLevel) {
         self.finish();
         let lines = match level {
-            HeadingLevel::H1 => 0,
-            HeadingLevel::H3 => 2,
-            _ => 1,
+            HeadingLevel::H1 => 3,
+            HeadingLevel::H2 => 2,
+            HeadingLevel::H3 => 1,
+            _ => 0,
         };
         for _ in 0..lines {
             println!();
@@ -132,11 +154,14 @@ impl Line {
     }
 
     /// End a heading
-    fn heading_end(&mut self, _level: HeadingLevel) {
+    fn heading_end(&mut self, level: HeadingLevel) {
         let val = self.val.as_str().trim();
         if !val.is_empty() {
             let width = val.chars().count();
-            let indent = (WIDTH.saturating_sub(width)) / 2;
+            let indent = match level {
+                HeadingLevel::H6 => WIDTH.saturating_sub(width),
+                _ => (WIDTH.saturating_sub(width)) / 2,
+            };
             for _ in 0..indent {
                 print!(" ");
             }
@@ -167,23 +192,7 @@ fn main() -> Result<()> {
     stdin.read_to_string(&mut md)?;
     let mut line = Line::new();
     for ev in TextMergeStream::new(Parser::new(&md)) {
-        match ev {
-            Event::Start(Tag::Heading { level, .. }) => {
-                line.heading_start(level);
-            }
-            Event::End(TagEnd::Heading(level)) => {
-                line.heading_end(level);
-            }
-            Event::HardBreak => line.delimiter("\n"),
-            Event::Text(text) => line.append(&text),
-            Event::Start(Tag::Emphasis) => line.delimiter(" _"),
-            Event::End(TagEnd::Emphasis) => line.delimiter("_ "),
-            Event::Start(Tag::Strong) => line.delimiter(" **"),
-            Event::End(TagEnd::Strong) => line.delimiter("** "),
-            Event::Start(Tag::Paragraph) => line.delimiter("\n"),
-            Event::End(TagEnd::Paragraph) => line.delimiter("\n"),
-            _ => {}
-        }
+        line.event(ev);
         while let Some(val) = line.next_line() {
             println!("{val}");
             line.advance();
