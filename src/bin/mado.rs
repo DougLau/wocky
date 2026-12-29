@@ -15,7 +15,8 @@ fn spacing(word1: &str, word2: &str) -> usize {
     } else {
         let mut cap = false;
         for ch in word2.chars() {
-            if ch == '"' || ch == '\'' || ch == '“' || ch == '‘' {
+            if ch == '"' || ch == '\'' || ch == '“' || ch == '‘' || ch == '('
+            {
                 continue;
             }
             if ch.is_uppercase() {
@@ -32,7 +33,10 @@ fn spacing(word1: &str, word2: &str) -> usize {
                 || word1.ends_with("!”")
                 || word1.ends_with(".’")
                 || word1.ends_with("?’")
-                || word1.ends_with("!’"))
+                || word1.ends_with("!’")
+                || word1.ends_with(".)")
+                || word1.ends_with("?)")
+                || word1.ends_with("!)"))
         {
             2
         } else {
@@ -50,6 +54,8 @@ fn is_abbrev(word: &str) -> bool {
         || word.ends_with("MRS.")
         || word.ends_with("Dr.")
         || word.ends_with("DR.")
+        || word.ends_with("St.")
+        || word.ends_with("ST.")
 }
 
 /// Text line handler
