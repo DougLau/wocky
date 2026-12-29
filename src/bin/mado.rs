@@ -29,7 +29,10 @@ fn spacing(word1: &str, word2: &str) -> usize {
                 || word1.ends_with('!')
                 || word1.ends_with(".”")
                 || word1.ends_with("?”")
-                || word1.ends_with("!”"))
+                || word1.ends_with("!”")
+                || word1.ends_with(".’")
+                || word1.ends_with("?’")
+                || word1.ends_with("!’"))
         {
             2
         } else {
@@ -42,8 +45,11 @@ fn spacing(word1: &str, word2: &str) -> usize {
 fn is_abbrev(word: &str) -> bool {
     word.ends_with('.') && word.chars().count() == 2
         || word.ends_with("Mr.")
+        || word.ends_with("MR.")
         || word.ends_with("Mrs.")
+        || word.ends_with("MRS.")
         || word.ends_with("Dr.")
+        || word.ends_with("DR.")
 }
 
 /// Text line handler
@@ -71,7 +77,7 @@ impl Line {
                 self.heading_end(level);
             }
             Event::HardBreak => self.delimiter("\n"),
-            Event::Text(text) => self.append(&text),
+            Event::Text(text) => self.append_text(&text),
             Event::Start(Tag::Emphasis) => self.delimiter(" _"),
             Event::End(TagEnd::Emphasis) => self.delimiter("_ "),
             Event::Start(Tag::Strong) => self.delimiter(" **"),
@@ -120,7 +126,7 @@ impl Line {
     }
 
     /// Append text to the line
-    fn append(&mut self, text: &str) {
+    fn append_text(&mut self, text: &str) {
         for word in text.trim().split_whitespace() {
             if self.delimiter.is_none() {
                 for _ in 0..spacing(self.last_word(), word) {
@@ -167,6 +173,9 @@ impl Line {
     fn advance(&mut self) {
         if let Some(i) = self.end() {
             self.val.replace_range(..=i, "");
+            while self.val.starts_with(' ') {
+                self.val.remove(0);
+            }
         }
     }
 
