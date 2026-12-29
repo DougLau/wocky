@@ -47,7 +47,7 @@ fn spacing(word1: &str, word2: &str) -> usize {
 
 /// Check if a word is an abbreviation ending in '.'
 fn is_abbrev(word: &str) -> bool {
-    word.ends_with('.') && word.chars().count() == 2
+    word.ends_with('.') && word.chars().count() == 2 && word != "I."
         || word.ends_with("Mr.")
         || word.ends_with("MR.")
         || word.ends_with("Mrs.")
@@ -99,7 +99,7 @@ impl Line {
         self.finish();
         let lines = match level {
             HeadingLevel::H1 => 3,
-            HeadingLevel::H2 => 2,
+            HeadingLevel::H2 => 4,
             HeadingLevel::H3 => 1,
             _ => 0,
         };
