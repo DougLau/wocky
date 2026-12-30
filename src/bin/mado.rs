@@ -44,7 +44,10 @@ impl Delimiter {
     fn spacing(self, word1: &str, word2: &str) -> usize {
         match self {
             Delimiter::Start(_) => {
-                if word1.ends_with('“') || word1.ends_with('‘') {
+                if word1.ends_with('“')
+                    || word1.ends_with('‘')
+                    || word1.ends_with('—')
+                {
                     return 0;
                 }
             }
@@ -191,7 +194,7 @@ impl Line {
         if !val.is_empty() {
             let width = val.chars().count();
             let indent = match level {
-                HeadingLevel::H6 => WIDTH.saturating_sub(width),
+                HeadingLevel::H6 => WIDTH.saturating_sub(width + 1),
                 _ => (WIDTH.saturating_sub(width)) / 2,
             };
             for _ in 0..indent {
