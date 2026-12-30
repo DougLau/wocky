@@ -8,41 +8,103 @@ use std::io::{IsTerminal, Read, stdin};
 /// Character width
 const WIDTH: usize = 72;
 
+/// Text style tags
+#[derive(Clone, Copy, Debug)]
+enum TextStyle {
+    /// `<em>` tag; single `_` or `*`
+    Emphasis,
+    /// `<strong>` tag; double `__` or `**`
+    Strong,
+    /// `<del>` tag; single or double `~` (strikethrough)
+    Strikethrough,
+}
+
+impl TextStyle {
+    /// Get text style as canonical string slice
+    fn as_str(self) -> &'static str {
+        match self {
+            TextStyle::Emphasis => "_",
+            TextStyle::Strong => "**",
+            TextStyle::Strikethrough => "~",
+        }
+    }
+}
+
+/// Text Delimiter
+#[derive(Clone, Copy, Debug)]
+enum Delimiter {
+    /// Start delimiter (left-flanking)
+    Start(TextStyle),
+    /// End delimiter (right-flanking)
+    End(TextStyle),
+}
+
+impl Delimiter {
+    /// Get spacing between words with delimiter
+    fn spacing(self, word1: &str, word2: &str) -> usize {
+        match self {
+            Delimiter::Start(_) => {
+                if word1.ends_with('“') {
+                    return 0;
+                }
+            }
+            Delimiter::End(_) => {
+                if word2.starts_with(',')
+                    || word2.starts_with('.')
+                    || word2.starts_with('?')
+                    || word2.starts_with('—')
+                {
+                    return 0;
+                }
+            }
+        }
+        spacing(word1, word2)
+    }
+}
+
 /// Get spacing between two words
 fn spacing(word1: &str, word2: &str) -> usize {
     if word1.is_empty() {
         0
+    } else if is_double_space(word1, word2) {
+        2
     } else {
-        let mut cap = false;
-        for ch in word2.chars() {
-            if ch == '"' || ch == '\'' || ch == '“' || ch == '‘' || ch == '('
-            {
-                continue;
-            }
-            if ch.is_uppercase() {
-                cap = true;
-            }
-            break;
-        }
-        if cap
-            && (word1.ends_with('.') && !is_abbrev(word1)
-                || word1.ends_with('?')
-                || word1.ends_with('!')
-                || word1.ends_with(".”")
-                || word1.ends_with("?”")
-                || word1.ends_with("!”")
-                || word1.ends_with(".’")
-                || word1.ends_with("?’")
-                || word1.ends_with("!’")
-                || word1.ends_with(".)")
-                || word1.ends_with("?)")
-                || word1.ends_with("!)"))
+        if word1.ends_with('_')
+            && let Some(ch) = word2.chars().next()
+            && !ch.is_alphabetic()
         {
-            2
+            0
         } else {
             1
         }
     }
+}
+
+/// Check if spacing between two words should be double
+fn is_double_space(word1: &str, word2: &str) -> bool {
+    let mut upper = false;
+    for ch in word2.chars() {
+        if ch == '"' || ch == '\'' || ch == '“' || ch == '‘' || ch == '(' {
+            continue;
+        }
+        if ch.is_uppercase() {
+            upper = true;
+        }
+        break;
+    }
+    upper
+        && (word1.ends_with('.') && !is_abbrev(word1)
+            || word1.ends_with('?')
+            || word1.ends_with('!')
+            || word1.ends_with(".”")
+            || word1.ends_with("?”")
+            || word1.ends_with("!”")
+            || word1.ends_with(".’")
+            || word1.ends_with("?’")
+            || word1.ends_with("!’")
+            || word1.ends_with(".)")
+            || word1.ends_with("?)")
+            || word1.ends_with("!)"))
 }
 
 /// Check if a word is an abbreviation ending in '.'
@@ -63,8 +125,8 @@ fn is_abbrev(word: &str) -> bool {
 struct Line {
     /// String value
     val: String,
-    /// Current delimiter
-    delimiter: Option<&'static str>,
+    /// Delimiter tag
+    delimiter: Option<Delimiter>,
 }
 
 impl Line {
@@ -82,14 +144,27 @@ impl Line {
             Event::End(TagEnd::Heading(level)) => {
                 self.heading_end(level);
             }
-            Event::HardBreak => self.delimiter("\n"),
+            Event::HardBreak => self.append_delimiter(None),
             Event::Text(text) => self.append_text(&text),
-            Event::Start(Tag::Emphasis) => self.delimiter(" _"),
-            Event::End(TagEnd::Emphasis) => self.delimiter("_ "),
-            Event::Start(Tag::Strong) => self.delimiter(" **"),
-            Event::End(TagEnd::Strong) => self.delimiter("** "),
-            Event::Start(Tag::Paragraph) => self.delimiter("\n"),
-            Event::End(TagEnd::Paragraph) => self.delimiter("\n"),
+            Event::Start(Tag::Emphasis) => self
+                .append_delimiter(Some(Delimiter::Start(TextStyle::Emphasis))),
+            Event::End(TagEnd::Emphasis) => {
+                self.append_delimiter(Some(Delimiter::End(TextStyle::Emphasis)))
+            }
+            Event::Start(Tag::Strong) => {
+                self.append_delimiter(Some(Delimiter::Start(TextStyle::Strong)))
+            }
+            Event::End(TagEnd::Strong) => {
+                self.append_delimiter(Some(Delimiter::End(TextStyle::Strong)))
+            }
+            Event::Start(Tag::Strikethrough) => self.append_delimiter(Some(
+                Delimiter::Start(TextStyle::Strikethrough),
+            )),
+            Event::End(TagEnd::Strikethrough) => self.append_delimiter(Some(
+                Delimiter::End(TextStyle::Strikethrough),
+            )),
+            Event::Start(Tag::Paragraph) => self.append_delimiter(None),
+            Event::End(TagEnd::Paragraph) => self.append_delimiter(None),
             _ => {}
         }
     }
@@ -125,19 +200,29 @@ impl Line {
         self.val.clear();
     }
 
-    /// Add a delimiter
-    fn delimiter(&mut self, d: &'static str) {
-        self.delimiter = Some(d);
-        self.val.push_str(d);
+    /// Append a delimiter
+    fn append_delimiter(&mut self, delim: Option<Delimiter>) {
+        if delim.is_none() {
+            self.val.push('\n');
+        }
+        self.delimiter = delim;
     }
 
     /// Append text to the line
     fn append_text(&mut self, text: &str) {
-        for word in text.trim().split_whitespace() {
-            if self.delimiter.is_none() {
-                for _ in 0..spacing(self.last_word(), word) {
-                    self.val.push(' ');
-                }
+        for word in text.split_whitespace() {
+            let spaces = match self.delimiter {
+                None => spacing(self.last_word(), word),
+                Some(delim) => delim.spacing(self.last_word(), word),
+            };
+            if let Some(Delimiter::End(sty)) = self.delimiter {
+                self.val.push_str(sty.as_str());
+            }
+            for _ in 0..spaces {
+                self.val.push(' ');
+            }
+            if let Some(Delimiter::Start(sty)) = self.delimiter {
+                self.val.push_str(sty.as_str());
             }
             self.delimiter = None;
             self.val.push_str(word);
