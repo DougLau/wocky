@@ -20,7 +20,7 @@ enum TextStyle {
 }
 
 impl TextStyle {
-    /// Get text style as canonical string slice
+    /// Get canonical string slice
     fn as_str(self) -> &'static str {
         match self {
             TextStyle::Emphasis => "_",
@@ -44,7 +44,7 @@ impl Delimiter {
     fn spacing(self, word1: &str, word2: &str) -> usize {
         match self {
             Delimiter::Start(_) => {
-                if word1.ends_with('“') {
+                if word1.ends_with('“') || word1.ends_with('‘') {
                     return 0;
                 }
             }
@@ -52,6 +52,8 @@ impl Delimiter {
                 if word2.starts_with(',')
                     || word2.starts_with('.')
                     || word2.starts_with('?')
+                    || word2.starts_with('”')
+                    || word2.starts_with('’')
                     || word2.starts_with('—')
                 {
                     return 0;
@@ -81,18 +83,11 @@ fn spacing(word1: &str, word2: &str) -> usize {
 }
 
 /// Check if spacing between two words should be double
+///
+/// If the second word is not capitalized, assume that the punctuation is for
+/// an interjection in the middle of a sentence.
 fn is_double_space(word1: &str, word2: &str) -> bool {
-    let mut upper = false;
-    for ch in word2.chars() {
-        if ch == '"' || ch == '\'' || ch == '“' || ch == '‘' || ch == '(' {
-            continue;
-        }
-        if ch.is_uppercase() {
-            upper = true;
-        }
-        break;
-    }
-    upper
+    is_capitalized(word2)
         && (word1.ends_with('.') && !is_abbrev(word1)
             || word1.ends_with('?')
             || word1.ends_with('!')
@@ -105,6 +100,13 @@ fn is_double_space(word1: &str, word2: &str) -> bool {
             || word1.ends_with(".)")
             || word1.ends_with("?)")
             || word1.ends_with("!)"))
+}
+
+// Is a word capitalized? (first alphabetic character)
+fn is_capitalized(word: &str) -> bool {
+    word.chars()
+        .find_map(|ch| ch.is_alphabetic().then_some(ch.is_uppercase()))
+        .unwrap_or(false)
 }
 
 /// Check if a word is an abbreviation ending in '.'
