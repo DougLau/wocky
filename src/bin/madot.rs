@@ -296,7 +296,10 @@ fn main() -> Result<()> {
     let mut md = String::new();
     stdin.read_to_string(&mut md)?;
     let mut line = Line::new();
-    for ev in TextMergeStream::new(Parser::new(&md)) {
+    let mut opt = Options::empty();
+    opt.insert(Options::ENABLE_SMART_PUNCTUATION);
+    opt.insert(Options::ENABLE_STRIKETHROUGH);
+    for ev in TextMergeStream::new(Parser::new_ext(&md, opt)) {
         line.event(ev);
         while let Some(val) = line.next_line() {
             println!("{val}");
