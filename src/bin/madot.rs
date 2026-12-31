@@ -1,4 +1,4 @@
-// Mado: markdown to "plain" text, with centered titles, etc.
+// Madot: markdown to "plain" text, with centered titles, etc.
 use anyhow::Result;
 use pulldown_cmark::{
     Event, HeadingLevel, Options, Parser, Tag, TagEnd, TextMergeStream,
